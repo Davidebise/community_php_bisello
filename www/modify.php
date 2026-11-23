@@ -184,6 +184,11 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
             </form>
         </div>
     </div>
+    <div class="footer-logout">
+        <form action="logout.php" method="POST">
+            <button type="submit" class="btn_logout">Esci</button>
+        </form>
+    </div>
 </body>
 
 </html>

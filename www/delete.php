@@ -189,6 +189,11 @@ $pdo = new PDO(
             </tbody>
         </table>
     </div>
+    <div class="footer-logout">
+        <form action="logout.php" method="POST">
+            <button type="submit" class="btn_logout">Esci</button>
+        </form>
+    </div>
 </body>
 
 </html>

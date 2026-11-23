@@ -36,7 +36,9 @@ h2 {
     list-style: none;
     padding: 0;
     margin: 0;
-    gap: 1.25rem;
+    display: flex;       /* <-- Aggiunto: rende il contenitore flessibile in riga */
+    align-items: center; /* <-- Allinea verticalmente gli elementi */
+    gap: 1.25rem;   
 }
 
 .menu a {
@@ -109,5 +111,28 @@ td button[type="submit"] {
 
 td button[type="submit"]:hover {
     background-color: #1db954; 
+    transform: scale(1.05);   /* Leggero effetto zoom in rilievo */
+}
+
+.footer-logout {
+    margin-top: auto;   /* Spinge il blocco completamente in basso */
+    margin-right: auto; /* Annulla eventuali centri e lo spinge a sinistra */
+    padding-top: 2rem;  /* Spaziatura opzionale sopra il pulsante */
+}
+
+/* Stile del pulsante di logout coerente con il tema */
+.btn_logout {
+    background-color: #121212; 
+    color: #1db954;
+    border: 2px solid #1db954;   
+    padding: 0.6rem 1.2rem;
+    border-radius: 4px;
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 0.85rem;
+    transition: background-color 0.2s, transform 0.1s, color 0.2s;
+}
+
+.btn_logout:hover { 
     transform: scale(1.05);   /* Leggero effetto zoom in rilievo */
 }
