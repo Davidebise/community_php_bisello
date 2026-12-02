@@ -1,11 +1,10 @@
 <?php
 
-// Esegue il codice solo se viene inviato un form tramite POST
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
     $tipoForm = $_POST["form_tipo"] ?? ""; //input di tipo hidden che mi serve per identificare il form
 
     try {
-        // Connessione al database
+
         $pdo = new PDO(
             "mysql:host=db;dbname=communitydb;charset=utf8mb4",
             getenv("DB_USER"),

@@ -1,7 +1,6 @@
 <?php
 if ($_SERVER["REQUEST_METHOD"] === "POST") {    
     try {
-        // Connessione al database
         $pdo = new PDO(
             "mysql:host=db;dbname=communitydb;charset=utf8mb4",
             getenv("DB_USER"),

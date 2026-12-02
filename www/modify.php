@@ -1,7 +1,6 @@
 <?php
 require_once 'classes.php'; //in questo modo viene incluso il file contenente le classi
 
-// Esegue il codice solo se viene inviato un form tramite POST
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
     $tipoForm = $_POST["form_tipo"] ?? ""; //input di tipo hidden che mi serve per identificare il form
     
