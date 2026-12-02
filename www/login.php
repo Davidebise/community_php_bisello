@@ -4,6 +4,7 @@ session_start(); //riprende la sessione di index.php
 
 if ($_SERVER["REQUEST_METHOD"] === "POST") {    
     try {
+
         $pdo = new PDO(
             "mysql:host=db;dbname=communitydb;charset=utf8mb4",
             getenv("DB_USER"),
@@ -36,7 +37,8 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
             echo "<script>
                 alert('Password non valida!');
                 window.location.href = 'login.php'; 
-              </script>";
+              </script>"; //interrompe esecuzione script
+              exit();
         }
 
     } catch (PDOException $e) { //window.location.href sposta l'utente nella pagina dichiarata
