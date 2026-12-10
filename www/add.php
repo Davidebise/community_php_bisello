@@ -18,9 +18,9 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
             $num_stream = $_POST["streams"] ?? "";
             $posizione = $_POST["position"] ?? "";
 
-            $sql = "INSERT INTO CANZONE (Nome, NumStream, PosClassifica, AnnoPubblicazione) VALUES (?, ?, ?, ?)";
+            $sql = "INSERT INTO CANZONE (Nome, NumStream, PosClassifica, AnnoPubblicazione,IdUtente) VALUES (?, ?, ?, ?, ?)";
             $query = $pdo->prepare($sql);
-            $query->execute([$nome, $num_stream, $posizione, $anno]);
+            $query->execute([$nome, $num_stream, $posizione, $anno, $_SESSION['user_id']]);
 
             header("Location: index.php?registrato=1");
             exit;
@@ -33,9 +33,9 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
             $posizione = $_POST["position_artista"] ?? "";
             $etichetta = $_POST["etichetta"] ?? "";
 
-            $sql = "INSERT INTO ARTISTA (Nome, AscoltatoriMensili, PosClassifica, Etichetta) VALUES (?, ?, ?, ?)";
+            $sql = "INSERT INTO ARTISTA (Nome, AscoltatoriMensili, PosClassifica, Etichetta, IdUtente) VALUES (?, ?, ?, ?, ?)";
             $query = $pdo->prepare($sql);
-            $query->execute([$nome, $ascoltatori, $posizione, $etichetta]);
+            $query->execute([$nome, $ascoltatori, $posizione, $etichetta, $_SESSION['user_id']]);
 
             header("Location: index.php?registrato=1");
             exit;
@@ -48,9 +48,9 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
             $genere = $_POST["genere"] ?? "";
             $num_stream = $_POST["streams_album"] ?? "";
 
-            $sql = "INSERT INTO ALBUM (Nome, PosClassifica, Genere, NumStream) VALUES (?, ?, ?, ?)";
+            $sql = "INSERT INTO ALBUM (Nome, PosClassifica, Genere, NumStream, IdUtente) VALUES (?, ?, ?, ?, ?)";
             $query = $pdo->prepare($sql);
-            $query->execute([$nome, $posizione, $genere, $num_stream]);
+            $query->execute([$nome, $posizione, $genere, $num_stream, $_SESSION['user_id']]);
 
             header("Location: index.php?registrato=1");
             exit;

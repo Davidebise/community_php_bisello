@@ -14,7 +14,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         $nome = $_POST["name"] ?? "";
         $password = $_POST["password"] ?? "";
 
-        $sql = "SELECT Nome, Password FROM UTENTI WHERE Nome = ?";
+        $sql = "SELECT IdUtente, Nome, Password FROM UTENTI WHERE Nome = ?";
         $query = $pdo->prepare($sql);
         $query->execute([$nome]);
         $user = $query->fetch(PDO::FETCH_OBJ);
@@ -30,6 +30,8 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         if (password_verify($password, $user->Password)) { // verifico se l'utente esiste e se la password corrisponde all'hash salvato
 
             $_SESSION['logged_in'] = true;
+            $_SESSION['username'] = $nome; //salvo username
+            $_SESSION['user_id'] = $user->IdUtente;
 
             header("Location: index.php");
             exit();
