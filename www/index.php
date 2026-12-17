@@ -119,7 +119,7 @@
                 echo "<td>" . htmlspecialchars($artista->PosClassifica) . "</td>";
                 echo "<td>" . htmlspecialchars($artista->AscoltatoriMensili) . "</td>";
                 echo "<td>" . htmlspecialchars($artista->Etichetta) . "</td>";
-                echo "<td>" . htmlspecialchars($canzone->NomeUtente) . "</td>";
+                echo "<td>" . htmlspecialchars($artista->NomeUtente) . "</td>";
                 echo "</tr>";
             }
             ?>
@@ -147,7 +147,7 @@
                 echo "<td>" . htmlspecialchars($al->PosClassifica) . "</td>";
                 echo "<td>" . htmlspecialchars($al->Genere) . "</td>";
                 echo "<td>" . htmlspecialchars($al->NumStream) . "</td>";
-                echo "<td>" . htmlspecialchars($canzone->NomeUtente) . "</td>";
+                echo "<td>" . htmlspecialchars($al->NomeUtente) . "</td>";
                 echo "</tr>";
             }
             ?>
